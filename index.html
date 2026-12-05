@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Petits Nids</title>
+<meta name="description" content="Idées déco et trouvailles cosy à petits prix, avec les liens directs vers chaque produit.">
+<meta name="theme-color" content="#efe7df">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday inspiration, soft and trustworthy; every price and link honest
+   IDEA a Pinterest board you can shop: each idea is a pinned card, open it and the products sit under it
+   PICTURE the masonry wall of idea cards, then the open idea with its product list and total
+   COLOUR white ground, cocoa ink #2f2521, warm taupe fields #efe7df, blush accent #e0607e for prices and buttons
+   TYPE Fraunces for titles + Plus Jakarta Sans for text
+   LAYOUT phone first: name + tagline, filter chips, two-column wall; wider screens three or four columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171211);--ink:light-dark(#2f2521,#f3ebe6);--mute:light-dark(#76675e,#b7a89e);--line:light-dark(#ece3db,#332925);--field:light-dark(#efe7df,#241c19);--card:light-dark(#ffffff,#1f1816);--pk:#e0607e;--pkd:light-dark(#c94466,#ff8aa5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;font-weight:700;background:var(--ink);color:var(--bg);text-decoration:none}
+.btn.pk{background:var(--pk);color:#fff}
+.btn.soft{background:var(--field);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--field);padding:calc(26px + env(safe-area-inset-top,0px)) 0 22px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--pk);display:grid;place-items:center;flex:none}
+.logo svg{width:30px;height:30px}
+.brand h1{font-size:clamp(30px,6vw,44px);line-height:1.05}
+.tag{margin:10px 0 0;color:var(--mute);font-size:17px;max-width:46ch}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--bg);font-weight:600;font-size:15px;text-decoration:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);font-weight:600;font-size:15px;background:var(--bg)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header class="top">
+ <div class="in">
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 17 16 7l11 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15v10h14V15" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 23s-4-2.4-4-5a2 2 0 0 1 4-.6 2 2 0 0 1 4 .6c0 2.6-4 5-4 5z" fill="#fff"/></svg></span><h1 id="bName">Petits Nids</h1></div>
+  <p class="tag" id="bTag">Des idées cosy pour la maison, à petits prix. Chaque idée avec ses produits, en un clic.</p>
+  <div class="links" id="bLinks"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrer les idées"></div>
+ </div>
+</header>
+
+<style>
+.wall{columns:2 170px;column-gap:14px;padding:18px 0 30px}
+@media(min-width:760px){.wall{columns:3 220px;column-gap:18px}}
+@media(min-width:1080px){.wall{columns:4 220px}}
+.pin{break-inside:avoid;display:block;margin:0 0 16px;text-decoration:none;cursor:pointer;width:100%;text-align:left;padding:0;border-radius:20px}
+.cov{position:relative;border-radius:20px;overflow:hidden;background:var(--field)}
+.cov img{display:block;width:100%;height:100%;object-fit:cover}
+.gen{position:relative;padding:18px 16px;display:flex;flex-direction:column;justify-content:flex-end;color:#2f2521}
+.gen .gt{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(19px,4.6vw,24px);line-height:1.1;position:relative;z-index:1}
+.gen svg{position:absolute;inset:0;width:100%;height:100%}
+.badge{position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.92);color:#2f2521;font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px}
+.pin .pt{font-weight:700;font-size:15px;line-height:1.3;margin:8px 4px 0}
+.pin .pm{color:var(--mute);font-size:13.5px;margin:2px 4px 0}
+.pin:hover .cov{filter:brightness(.97)}
+.empty{color:var(--mute);padding:30px 0}
+.demo{font-size:13.5px;color:var(--mute);text-align:center;margin:0 0 10px}
+</style>
+<main id="home">
+ <div class="in">
+  <div class="wall" id="wall"></div>
+ </div>
+</main>
+
+<style>
+.idea{padding:0 0 40px}
+.ihead{display:grid;gap:18px;padding-top:18px}
+@media(min-width:820px){.ihead{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;gap:34px}.icov{position:sticky;top:18px}}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;padding:0 4px;color:var(--mute)}
+.icov .cov{max-height:70vh}
+.icov .gen{min-height:200px}
+@media(min-width:820px){.icov .gen{min-height:420px}}
+.idea h2{font-size:clamp(30px,5.4vw,46px);line-height:1.05;margin-top:4px}
+.intro{color:var(--mute);font-size:17px;margin:12px 0 0;max-width:60ch}
+.tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:16px 0 6px;padding:12px 16px;border-radius:16px;background:var(--field)}
+.tot b{font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--pkd)}
+.plist{list-style:none;margin:8px 0 0;padding:0}
+.plist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.plist .n{width:44px;height:44px;border-radius:14px;background:var(--field);display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px}
+.plist .t{font-weight:700;line-height:1.3}
+.plist .s{font-size:14px;color:var(--mute)}
+.plist .r{display:grid;justify-items:end;gap:6px}
+.plist .p{font-weight:700;color:var(--pkd)}
+.plist .go{min-height:38px;padding:0 14px;border-radius:12px;font-size:14px}
+.plist .go.off{opacity:.45;pointer-events:none}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+</style>
+<main id="idea" class="idea" hidden>
+ <div class="in">
+  <div class="ihead">
+   <div class="icov"><a class="back" href="#" id="backBtn">‹ Toutes les idées</a><div id="iCov" style="margin-top:8px"></div></div>
+   <div>
+    <p class="pm" id="iCat" style="margin:0;color:var(--mute);font-weight:600"></p>
+    <h2 id="iTitle"></h2>
+    <p class="intro" id="iIntro"></p>
+    <div class="tot" id="iTot"></div>
+    <ul class="plist" id="iList"></ul>
+    <div class="share"><button class="btn soft" id="copyLink">Copier le lien de l'idée</button></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<style>
+.ed{padding:20px 0 60px}
+.ed h2{font-size:30px}
+.ebanner{background:var(--field);border-radius:16px;padding:14px 16px;margin:14px 0;font-size:15px}
+.ecard{border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;background:var(--card)}
+.ecard h3{font-size:20px;margin-bottom:10px}
+.fld{display:grid;gap:5px;margin:0 0 10px;font-size:14px;color:var(--mute);font-weight:600}
+.fld input,.fld textarea,.fld select{min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:400;color:var(--ink);width:100%}
+.fld textarea{min-height:84px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.ilist{list-style:none;margin:0;padding:0}
+.ilist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ilist li span{flex:1;font-weight:600}
+.ilist li small{color:var(--mute);font-weight:400}
+.prow{border:1px dashed var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+.ok{color:#2f8f5b;font-weight:700}
+.pindesc{white-space:pre-wrap;background:var(--field);border-radius:12px;padding:12px;font-size:14px}
+</style>
+<main id="editor" class="ed" hidden>
+ <div class="in">
+  <a class="back" href="#">‹ Voir le site</a>
+  <h2 style="margin-top:6px">Mode éditeur</h2>
+  <div class="ebanner">Tes modifications sont gardées sur cet appareil. Pour les mettre en ligne pour tout le monde : <b>Exporter data.json</b>, puis remplace le fichier sur Netlify (voir LISEZMOI).</div>
+
+  <div class="ecard">
+   <h3>Ta vitrine</h3>
+   <div class="g2">
+    <label class="fld">Nom<input id="eName" maxlength="40"></label>
+    <label class="fld">Lien de ton compte Pinterest<input id="ePin" placeholder="https://pinterest.com/..." inputmode="url"></label>
+   </div>
+   <label class="fld">Phrase d'accroche<input id="eTag" maxlength="140"></label>
+   <label class="fld">Ton identifiant Amazon Partenaires (ex. petitsnids-21)<input id="eAmz" placeholder="tonid-21" maxlength="40"></label>
+   <p class="note">Il est ajouté tout seul à chaque lien amazon.fr que tu colles. C'est grâce à lui qu'Amazon te verse ta commission.</p>
+  </div>
+
+  <div class="ecard">
+   <h3>Tes idées</h3>
+   <ul class="ilist" id="eIdeas"></ul>
+   <div class="row"><button class="btn pk" id="eNew">+ Nouvelle idée</button></div>
+  </div>
+
+  <div class="ecard" id="eForm" hidden>
+   <h3 id="eFormT">Idée</h3>
+   <div class="g2">
+    <label class="fld">Titre<input id="fTitle" maxlength="80" placeholder="Coin lecture cosy à moins de 80 €"></label>
+    <label class="fld">Catégorie<input id="fCat" maxlength="24" list="cats" placeholder="Maison"><datalist id="cats"></datalist></label>
+   </div>
+   <label class="fld">Image (adresse d'une image en ligne ou nom du fichier, ex. img/coin-lecture.jpg)<input id="fImg" placeholder="laisser vide pour une couverture automatique"></label>
+   <label class="fld">Petit texte<textarea id="fIntro" maxlength="400"></textarea></label>
+   <h3 style="font-size:18px;margin:8px 0">Produits</h3>
+   <div id="fProds"></div>
+   <div class="row"><button class="btn soft" id="fAddP">+ Ajouter un produit</button></div>
+   <h3 style="font-size:18px;margin:16px 0 8px">Texte pour ton épingle Pinterest</h3>
+   <div class="pindesc" id="fPin"></div>
+   <div class="row"><button class="btn soft" id="fCopyPin">Copier le texte</button></div>
+   <div class="row" style="margin-top:16px"><button class="btn pk" id="fSave">Enregistrer l'idée</button><button class="btn soft" id="fCancel">Annuler</button><button class="btn soft" id="fDel">Supprimer</button></div>
+   <p class="note" id="fMsg"></p>
+  </div>
+
+  <div class="ecard">
+   <h3>Mettre en ligne</h3>
+   <div class="row"><button class="btn pk" id="eExp">Exporter data.json</button><button class="btn soft" id="eCopy">Copier les données</button></div>
+   <label class="btn soft" for="eImp" style="margin-top:10px">Importer un data.json<input type="file" id="eImp" accept=".json,application/json" hidden></label>
+   <p class="note" id="eMsg"></p>
+   <div class="row" style="margin-top:12px"><button class="btn soft" id="eReset">Revenir à la version en ligne</button></div>
+  </div>
+ </div>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
+.foot p{margin:0 0 8px;max-width:70ch}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:15px;z-index:9;max-width:calc(100% - 32px)}
+</style>
+<footer class="foot">
+ <div class="in">
+  <p><b>Liens affiliés.</b> Certains liens de ce site sont des liens affiliés : si tu achètes après avoir cliqué, je touche une petite commission, sans aucun surcoût pour toi.</p>
+  <p>En tant que Partenaire Amazon, je réalise un bénéfice grâce aux achats remplissant les conditions requises.</p>
+  <p>Les prix sont indicatifs et peuvent changer chez le vendeur.</p>
+ </div>
+</footer>
+<div class="toast" id="toast" hidden></div>
+
+<script type="application/json" id="seed">
+{
+ "v": 1,
+ "sample": false,
+ "brand": {
+  "name": "Petits Nids",
+  "tagline": "Des idées cosy pour la maison, à petits prix. Chaque idée avec ses produits, en un clic.",
+  "pinterest": "https://www.pinterest.fr/petitsnids_deco/",
+  "amazonTag": "petitsnids-21"
+ },
+ "ideas": [
+  {
+   "id": "noel-20",
+   "title": "Cadeaux de Noël à moins de 20 €",
+   "cat": "Cadeaux",
+   "img": "",
+   "intro": "Des petites attentions qui font plaisir sans exploser le budget : à glisser sous le sapin ou dans un calendrier.",
+   "products": [
+    {
+     "name": "Bougie parfumée en verre ambré",
+     "shop": "Amazon",
+     "price": 14.9,
+     "url": "https://www.amazon.fr/s?k=bougie+parfum%C3%A9e+verre+ambr%C3%A9"
+    },
+    {
+     "name": "Plaid polaire doux 130 x 160 cm",
+     "shop": "Amazon",
+     "price": 19.9,
+     "url": "https://www.amazon.fr/s?k=plaid+polaire+doux+130x160"
+    },
+    {
+     "name": "Mug en grès fait main",
+     "shop": "Amazon",
+     "price": 12.5,
+     "url": "https://www.amazon.fr/s?k=mug+gr%C3%A8s+artisanal"
+    },
+    {
+     "name": "Chaussettes cocooning",
+     "shop": "Amazon",
+     "price": 9.9,
+     "url": "https://www.amazon.fr/s?k=chaussettes+cocooning+femme"
+    }
+   ]
+  },
+  {
+   "id": "coin-lecture",
+   "title": "Coin lecture cosy à moins de 80 €",
+   "cat": "Maison",
+   "img": "",
+   "intro": "Un plaid épais, une lumière chaude et un coussin moelleux : tout ce qu'il faut pour transformer un coin vide en refuge.",
+   "products": [
+    {
+     "name": "Plaid grosse maille",
+     "shop": "Amazon",
+     "price": 29.9,
+     "url": "https://www.amazon.fr/s?k=plaid+grosse+maille"
+    },
+    {
+     "name": "Lampe d'appoint à pince, lumière chaude",
+     "shop": "Amazon",
+     "price": 19.99,
+     "url": "https://www.amazon.fr/s?k=lampe+%C3%A0+pince+lumi%C3%A8re+chaude"
+    },
+    {
+     "name": "Housse de coussin bouclette 45 x 45",
+     "shop": "Amazon",
+     "price": 12.99,
+     "url": "https://www.amazon.fr/s?k=housse+coussin+bouclette+45x45"
+    },
+    {
+     "name": "Panier en jonc de mer",
+     "shop": "Amazon",
+     "price": 15.9,
+     "url": "https://www.amazon.fr/s?k=panier+jonc+de+mer"
+    }
+   ]
+  },
+  {
+   "id": "sdb-hotel",
+   "title": "Salle de bain style hôtel",
+   "cat": "Maison",
+   "img": "",
+   "intro": "Trois détails suffisent pour un effet spa : du linge épais, des flacons assortis et un plateau pour tout ranger.",
+   "products": [
+    {
+     "name": "Lot de serviettes gaufrées",
+     "shop": "Amazon",
+     "price": 24.9,
+     "url": "https://www.amazon.fr/s?k=serviettes+gaufr%C3%A9es+lot"
+    },
+    {
+     "name": "Distributeurs de savon en verre ambré x2",
+     "shop": "Amazon",
+     "price": 16.99,
+     "url": "https://www.amazon.fr/s?k=distributeur+savon+verre+ambr%C3%A9+lot+de+2"
+    },
+    {
+     "name": "Plateau en bambou",
+     "shop": "Amazon",
+     "price": 13.5,
+     "url": "https://www.amazon.fr/s?k=plateau+bambou+salle+de+bain"
+    }
+   ]
+  },
+  {
+   "id": "bureau-range",
+   "title": "Un bureau rangé et joli",
+   "cat": "Organisation",
+   "img": "",
+   "intro": "Des boîtes assorties et une bonne lumière : le bureau devient agréable même dans 2 m².",
+   "products": [
+    {
+     "name": "Boîtes de rangement en tissu x3",
+     "shop": "Amazon",
+     "price": 18.99,
+     "url": "https://www.amazon.fr/s?k=bo%C3%AEtes+rangement+tissu+lot+de+3"
+    },
+    {
+     "name": "Lampe de bureau LED",
+     "shop": "Amazon",
+     "price": 24.9,
+     "url": "https://www.amazon.fr/s?k=lampe+de+bureau+LED"
+    },
+    {
+     "name": "Organiseur de bureau en bois",
+     "shop": "Amazon",
+     "price": 15.99,
+     "url": "https://www.amazon.fr/s?k=organiseur+bureau+bois"
+    }
+   ]
+  },
+  {
+   "id": "routine-soir",
+   "title": "Ma routine cocooning du soir",
+   "cat": "Beauté",
+   "img": "",
+   "intro": "Les petits accessoires qui rendent le soir plus doux : satin, éponge et une jolie trousse pour tout garder au même endroit.",
+   "products": [
+    {
+     "name": "Taie d'oreiller en satin",
+     "shop": "Amazon",
+     "price": 11.99,
+     "url": "https://www.amazon.fr/s?k=taie+oreiller+satin"
+    },
+    {
+     "name": "Bandeau éponge",
+     "shop": "Amazon",
+     "price": 7.99,
+     "url": "https://www.amazon.fr/s?k=bandeau+%C3%A9ponge+visage"
+    },
+    {
+     "name": "Trousse de toilette matelassée",
+     "shop": "Amazon",
+     "price": 14.99,
+     "url": "https://www.amazon.fr/s?k=trousse+toilette+matelass%C3%A9e"
+    }
+   ]
+  },
+  {
+   "id": "cuisine-japandi",
+   "title": "Cuisine japandi à petit prix",
+   "cat": "Maison",
+   "img": "",
+   "intro": "Du bois clair, du blanc cassé, du noir mat : un style calme qui se crée avec quelques accessoires.",
+   "products": [
+    {
+     "name": "Planche à découper en acacia",
+     "shop": "Amazon",
+     "price": 17.9,
+     "url": "https://www.amazon.fr/s?k=planche+%C3%A0+d%C3%A9couper+acacia"
+    },
+    {
+     "name": "Bocaux en verre à couvercle bambou x4",
+     "shop": "Amazon",
+     "price": 21.99,
+     "url": "https://www.amazon.fr/s?k=bocaux+verre+couvercle+bambou+lot+de+4"
+    },
+    {
+     "name": "Torchons en lin lavé x2",
+     "shop": "Amazon",
+     "price": 16.5,
+     "url": "https://www.amazon.fr/s?k=torchons+lin+lav%C3%A9"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const eur=n=>{const r=Math.round(n*100)/100;return new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",minimumFractionDigits:r%1?2:0,maximumFractionDigits:2}).format(r)};
+const num=s=>{const v=parseFloat(String(s).replace(/[\s€]/g,"").replace(",","."));return isFinite(v)?v:NaN};
+const slug=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"idee";
+const safeUrl=u=>/^https:\/\//i.test(u||"")?u:"";
+const safeImg=u=>/^https:\/\//i.test(u||"")||/^[\w\-./]+\.(jpe?g|png|webp|gif)$/i.test(u||"")?u:"";
+const TINTS=[["#f6d7dc","#efe7df"],["#e9dfd3","#d8c8b8"],["#f3e2cf","#ead3c4"],["#dfe3dc","#ece6dd"],["#f2dbe3","#e6d7cf"],["#e6dbd0","#f5ece4"]];
+let D=JSON.parse($("seed").textContent),catSel="Tout",editId=null,draft=null;
+const LS="vitrine-local";
+function load(){
+ let local=null;try{local=JSON.parse(localStorage.getItem(LS)||"null")}catch(e){}
+ if(local&&Array.isArray(local.ideas)){D=local;route();return}
+ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.ideas)){D=j;route()}}).catch(()=>{});
+}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}};
+let tt;function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,2400)}
+function withTag(u){
+ u=safeUrl(u);if(!u)return"";const tag=(D.brand.amazonTag||"").trim();
+ try{const x=new URL(u);if(tag&&/(^|\.)amazon\.(fr|com|de|es|it)$/.test(x.hostname)){x.searchParams.set("tag",tag);return x.toString()}}catch(e){}
+ return u;
+}
+function cover(it,i,big){
+ const img=safeImg(it.img);
+ if(img)return`<div class="cov"><img src="${esc(img)}" alt="${esc(it.title)}" loading="lazy"></div>`;
+ const [a,b]=TINTS[i%TINTS.length],h=big?360:[230,280,250,300,240,270][i%6];
+ let s=(i+3)*7919;const r=()=>(s=s*16807%2147483647)/2147483647;
+ const dots=[...Array(5)].map(()=>`<circle cx="${(r()*100).toFixed(1)}%" cy="${(r()*70).toFixed(1)}%" r="${(18+r()*46).toFixed(0)}" fill="#fff" opacity="${(.18+r()*.25).toFixed(2)}"/>`).join("");
+ return`<div class="cov"><div class="gen" style="min-height:${h}px;background:linear-gradient(160deg,${a},${b})"><svg aria-hidden="true">${dots}</svg><div class="gt">${esc(it.title)}</div></div></div>`;
+}
+const total=it=>(it.products||[]).reduce((s,p)=>s+(+p.price||0),0);
+function rHome(){
+ $("bName").textContent=D.brand.name||"Ma vitrine";document.title=D.brand.name||"Ma vitrine";
+ $("bTag").textContent=D.brand.tagline||"";
+ const pin=safeUrl(D.brand.pinterest);
+ $("bLinks").innerHTML=pin?`<a href="${esc(pin)}" target="_blank" rel="noopener">Suivre sur Pinterest</a>`:"";
+ const cats=["Tout",...new Set(D.ideas.map(x=>x.cat).filter(Boolean))];
+ if(!cats.includes(catSel))catSel="Tout";
+ $("chips").innerHTML=cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===catSel}">${esc(c)}</button>`).join("")+`<button data-c="__p" aria-pressed="${catSel==="__p"}">Moins de 20 €</button>`;
+ const list=D.ideas.map((it,i)=>[it,i]).filter(([it])=>catSel==="Tout"||(catSel==="__p"?(it.products||[]).some(p=>+p.price<20):it.cat===catSel));
+ $("wall").innerHTML=(D.sample?`<p class="demo" style="column-span:all">Idées d'exemple : remplace-les par les tiennes dans le mode éditeur.</p>`:"")+(list.length?list.map(([it,i])=>`<a class="pin" href="#idee-${esc(it.id)}"><div style="position:relative">${cover(it,i,false)}<span class="badge">${(it.products||[]).length} produit${(it.products||[]).length>1?"s":""}</span></div><div class="pt">${esc(it.title)}</div><div class="pm">${esc(it.cat||"")}${total(it)?` · le tout <span class="num">${esc(eur(total(it)))}</span>`:""}</div></a>`).join(""):`<p class="empty">Aucune idée ici pour l'instant.</p>`);
+}
+function rIdea(id){
+ const i=D.ideas.findIndex(x=>x.id===id),it=D.ideas[i];if(!it){location.hash="";return}
+ $("iCov").innerHTML=cover(it,i,true).replace(/min-height:\d+px;/,'');$("iCat").textContent=it.cat||"";$("iTitle").textContent=it.title;$("iIntro").textContent=it.intro||"";
+ const t=total(it),n=(it.products||[]).length;
+ $("iTot").innerHTML=t?`<span>Le tout pour</span><b class="num">${esc(eur(t))}</b><span class="mute" style="color:var(--mute)">${n} produit${n>1?"s":""}, prix indicatifs</span>`:"";
+ $("iList").innerHTML=(it.products||[]).map((p,k)=>{const u=withTag(p.url);return`<li><span class="n">${k+1}</span><div><div class="t">${esc(p.name)}</div><div class="s">${esc(p.shop||"")}</div></div><div class="r">${+p.price?`<span class="p num">${esc(eur(+p.price))}</span>`:""}<a class="btn pk go${u?"":" off"}" ${u?`href="${esc(u)}" target="_blank" rel="sponsored noopener"`:'aria-disabled="true"'}>${u?"Voir":"Lien à venir"}</a></div></li>`}).join("");
+ document.title=it.title+" · "+(D.brand.name||"");
+}
+/* ---------- editor ---------- */
+function rEditor(){
+ $("eName").value=D.brand.name||"";$("eTag").value=D.brand.tagline||"";$("ePin").value=D.brand.pinterest||"";$("eAmz").value=D.brand.amazonTag||"";
+ $("eIdeas").innerHTML=D.ideas.map(it=>`<li><span>${esc(it.title)} <small>· ${esc(it.cat||"")} · ${(it.products||[]).length} produits</small></span><button class="btn soft" data-ed="${esc(it.id)}">Modifier</button></li>`).join("")||`<li><span class="empty">Aucune idée.</span></li>`;
+ $("cats").innerHTML=[...new Set(D.ideas.map(x=>x.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("");
+}
+function brandSave(){D.brand={name:$("eName").value.trim(),tagline:$("eTag").value.trim(),pinterest:$("ePin").value.trim(),amazonTag:$("eAmz").value.trim()};saveLocal()}
+["eName","eTag","ePin","eAmz"].forEach(k=>$(k).addEventListener("change",()=>{brandSave();toast("Enregistré")}));
+function prodRow(p,k){return`<div class="prow" data-k="${k}"><div class="g2"><label class="fld">Produit<input data-f="name" value="${esc(p.name)}" maxlength="90"></label><label class="fld">Prix (€)<input data-f="price" inputmode="decimal" value="${p.price?esc(String(p.price).replace(".",",")):""}"></label></div><div class="g2"><label class="fld">Lien (colle le lien du produit)<input data-f="url" inputmode="url" value="${esc(p.url)}" placeholder="https://www.amazon.fr/..."></label><label class="fld">Boutique<input data-f="shop" value="${esc(p.shop||"Amazon")}" maxlength="30"></label></div><button class="btn soft" data-rm="${k}" style="min-height:38px">Retirer ce produit</button></div>`}
+function readProds(){return[...$("fProds").querySelectorAll(".prow")].map(r=>{const g=f=>r.querySelector(`[data-f="${f}"]`).value.trim();return{name:g("name"),price:num(g("price"))||0,url:g("url"),shop:g("shop")}}).filter(p=>p.name)}
+function pinText(){const t=$("fTitle").value.trim(),ps=readProds(),tot=ps.reduce((s,p)=>s+p.price,0),c=$("fCat").value.trim();
+ $("fPin").textContent=t?`${t}${tot?` : le tout pour ${eur(tot)}`:""}.\n${ps.slice(0,4).map(p=>"• "+p.name).join("\n")}\nTous les liens sur ${D.brand.name||"ma vitrine"}.\n#${slug(c||"deco").replace(/-/g,"")} #petitbudget #decointerieur #idees${new Date().getFullYear()}`:"Écris un titre pour voir le texte.";}
+function openForm(id){
+ editId=id;const it=id?D.ideas.find(x=>x.id===id):{title:"",cat:"",img:"",intro:"",products:[{name:"",price:0,url:"",shop:"Amazon"}]};
+ $("eFormT").textContent=id?"Modifier l'idée":"Nouvelle idée";$("fDel").hidden=!id;
+ $("fTitle").value=it.title;$("fCat").value=it.cat||"";$("fImg").value=it.img||"";$("fIntro").value=it.intro||"";
+ $("fProds").innerHTML=(it.products||[]).map(prodRow).join("");$("fMsg").textContent="";pinText();
+ $("eForm").hidden=false;$("eForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("eIdeas").onclick=e=>{const b=e.target.closest("[data-ed]");if(b)openForm(b.dataset.ed)};
+$("eNew").onclick=()=>openForm(null);
+$("fAddP").onclick=()=>{const ps=readProds();ps.push({name:"",price:0,url:"",shop:"Amazon"});$("fProds").innerHTML=ps.map(prodRow).join("")};
+$("fProds").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;b.closest(".prow").remove();pinText()};
+$("eForm").addEventListener("input",pinText);
+$("fCopyPin").onclick=async()=>{try{await navigator.clipboard.writeText($("fPin").textContent);toast("Texte copié")}catch(e){toast("Sélectionne le texte pour le copier")}};
+$("fCancel").onclick=()=>{$("eForm").hidden=true;editId=null};
+$("fSave").onclick=()=>{
+ const t=$("fTitle").value.trim();if(!t){$("fMsg").textContent="Donne un titre à ton idée.";return}
+ const ps=readProds();const bad=ps.find(p=>p.url&&!safeUrl(p.url));if(bad){$("fMsg").textContent=`Le lien de « ${bad.name} » doit commencer par https://`;return}
+ const it={id:editId||slug(t)+"-"+Date.now().toString(36).slice(-3),title:t,cat:$("fCat").value.trim(),img:$("fImg").value.trim(),intro:$("fIntro").value.trim(),products:ps};
+ if(D.sample){D.ideas=[];D.sample=false}
+ const i=D.ideas.findIndex(x=>x.id===it.id);if(i>=0)D.ideas[i]=it;else D.ideas.unshift(it);
+ saveLocal();$("eForm").hidden=true;editId=null;rEditor();toast("Idée enregistrée");
+};
+$("fDel").onclick=()=>{if(!editId)return;const b=$("fDel");if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Touche encore pour supprimer";setTimeout(()=>{delete b.dataset.armed;b.textContent="Supprimer"},3500);return}
+ D.ideas=D.ideas.filter(x=>x.id!==editId);saveLocal();$("eForm").hidden=true;editId=null;rEditor();toast("Idée supprimée")};
+const dataStr=()=>JSON.stringify(Object.assign({},D,{v:1}),null,1);
+$("eExp").onclick=()=>{try{const u=URL.createObjectURL(new Blob([dataStr()],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="data.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$("eMsg").innerHTML=`<span class="ok">data.json téléchargé.</span> Remplace-le dans ton dossier sur Netlify.`}catch(e){$("eMsg").textContent="Téléchargement bloqué ici : utilise « Copier les données »."}};
+$("eCopy").onclick=async()=>{try{await navigator.clipboard.writeText(dataStr());$("eMsg").innerHTML=`<span class="ok">Données copiées.</span> Colle-les dans un fichier nommé data.json.`}catch(e){$("eMsg").textContent="Copie bloquée ici."}};
+$("eImp").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(!Array.isArray(j.ideas))throw 0;D=j;saveLocal();rEditor();$("eMsg").innerHTML=`<span class="ok">Importé :</span> ${j.ideas.length} idées.`}catch(x){$("eMsg").textContent="Ce fichier n'est pas un data.json valide."}});e.target.value=""};
+$("eReset").onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}D=JSON.parse($("seed").textContent);load();toast("Version en ligne rechargée");setTimeout(rEditor,600)};
+/* ---------- routing ---------- */
+$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;catSel=b.dataset.c;rHome()};
+$("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast("Lien copié")}catch(e){toast(location.href)}};
+$("backBtn").onclick=e=>{e.preventDefault();location.hash=""};
+function route(){
+ const h=location.hash.slice(1);
+ const ed=h==="editeur",id=h.startsWith("idee-")?h.slice(5):null;
+ $("home").hidden=ed||!!id;$("idea").hidden=!id;$("editor").hidden=!ed;
+ document.querySelector(".top").hidden=ed||!!id;
+ rHome();if(id)rIdea(id);if(ed)rEditor();
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();load();
+}
+</script>
+</body>
+</html>
